@@ -1,0 +1,405 @@
+import React, { useState } from 'react';
+import { Package, Clock, CheckCircle, XCircle, Search, Menu, User, Users, Calendar, Phone, Mail, AlertCircle } from 'lucide-react';
+
+const PeminjamDashboard = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedStatus, setSelectedStatus] = useState('Semua Status');
+  const [showDetail, setShowDetail] = useState(null);
+
+  const peminjam = [
+    { 
+      id: 1, 
+      nama: 'Ahmad Fauzi', 
+      nim: '2101001',
+      email: 'ahmad.fauzi@kampus.ac.id',
+      telp: '081234567890',
+      barang: 'Laptop Asus ROG', 
+      tanggalPinjam: '15 Des 2025',
+      tanggalKembali: '22 Des 2025',
+      status: 'Dipinjam',
+      jumlah: 1,
+      keperluan: 'Tugas Akhir',
+      foto: '👨‍🎓'
+    },
+    { 
+      id: 2, 
+      nama: 'Siti Nurhaliza', 
+      nim: '2101002',
+      email: 'siti.nur@kampus.ac.id',
+      telp: '081234567891',
+      barang: 'Proyektor Epson', 
+      tanggalPinjam: '18 Des 2025',
+      tanggalKembali: '20 Des 2025',
+      status: 'Dipinjam',
+      jumlah: 1,
+      keperluan: 'Presentasi Seminar',
+      foto: '👩‍🎓'
+    },
+    { 
+      id: 3, 
+      nama: 'Budi Santoso', 
+      nim: '2101003',
+      email: 'budi.santoso@kampus.ac.id',
+      telp: '081234567892',
+      barang: 'Kamera Canon EOS', 
+      tanggalPinjam: '10 Des 2025',
+      tanggalKembali: '17 Des 2025',
+      status: 'Terlambat',
+      jumlah: 1,
+      keperluan: 'Dokumentasi Kegiatan',
+      foto: '👨‍💼'
+    },
+    { 
+      id: 4, 
+      nama: 'Dewi Lestari', 
+      nim: '2101004',
+      email: 'dewi.lestari@kampus.ac.id',
+      telp: '081234567893',
+      barang: 'Mikrofon Wireless', 
+      tanggalPinjam: '05 Des 2025',
+      tanggalKembali: '12 Des 2025',
+      status: 'Dikembalikan',
+      jumlah: 2,
+      keperluan: 'Podcast Mahasiswa',
+      foto: '👩‍💻'
+    },
+    { 
+      id: 5, 
+      nama: 'Eko Prasetyo', 
+      nim: '2101005',
+      email: 'eko.prasetyo@kampus.ac.id',
+      telp: '081234567894',
+      barang: 'Tripod Stand', 
+      tanggalPinjam: '20 Des 2025',
+      tanggalKembali: '25 Des 2025',
+      status: 'Dipinjam',
+      jumlah: 1,
+      keperluan: 'Video Tutorial',
+      foto: '👨‍🎨'
+    },
+  ];
+
+  const getStatusColor = (status) => {
+    switch(status) {
+      case 'Dipinjam': return 'bg-blue-100 text-blue-800';
+      case 'Terlambat': return 'bg-red-100 text-red-800';
+      case 'Dikembalikan': return 'bg-green-100 text-green-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const getStatusIcon = (status) => {
+    switch(status) {
+      case 'Dipinjam': return <Clock className="w-4 h-4" />;
+      case 'Terlambat': return <AlertCircle className="w-4 h-4" />;
+      case 'Dikembalikan': return <CheckCircle className="w-4 h-4" />;
+      default: return null;
+    }
+  };
+
+  const filteredPeminjam = peminjam.filter(item => {
+    const matchesSearch = item.nama.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         item.nim.includes(searchTerm) ||
+                         item.barang.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesStatus = selectedStatus === 'Semua Status' || item.status === selectedStatus;
+    return matchesSearch && matchesStatus;
+  });
+
+  const stats = {
+    totalPeminjam: peminjam.length,
+    sedangDipinjam: peminjam.filter(p => p.status === 'Dipinjam').length,
+    terlambat: peminjam.filter(p => p.status === 'Terlambat').length,
+    dikembalikan: peminjam.filter(p => p.status === 'Dikembalikan').length,
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                <Users className="w-7 h-7 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900">Data Peminjam</h1>
+                <p className="text-sm text-gray-500">Kelola data peminjam barang kampus</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+          <div className="bg-white rounded-lg shadow-sm p-5 border border-gray-200">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 mb-1">Total Peminjam</p>
+                <p className="text-3xl font-bold text-gray-900">{stats.totalPeminjam}</p>
+              </div>
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                <Users className="w-6 h-6 text-blue-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-sm p-5 border border-gray-200">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 mb-1">Sedang Dipinjam</p>
+                <p className="text-3xl font-bold text-blue-600">{stats.sedangDipinjam}</p>
+              </div>
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                <Clock className="w-6 h-6 text-blue-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-sm p-5 border border-gray-200">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 mb-1">Terlambat</p>
+                <p className="text-3xl font-bold text-red-600">{stats.terlambat}</p>
+              </div>
+              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                <AlertCircle className="w-6 h-6 text-red-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-sm p-5 border border-gray-200">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600 mb-1">Dikembalikan</p>
+                <p className="text-3xl font-bold text-green-600">{stats.dikembalikan}</p>
+              </div>
+              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                <CheckCircle className="w-6 h-6 text-green-600" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Search and Filter */}
+        <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex-1 relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <input
+                type="text"
+                placeholder="Cari peminjam (nama, NIM, atau barang)..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <select
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value)}
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option>Semua Status</option>
+              <option>Dipinjam</option>
+              <option>Terlambat</option>
+              <option>Dikembalikan</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Peminjam List */}
+        <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+          <div className="divide-y divide-gray-200">
+            {filteredPeminjam.map((item) => (
+              <div key={item.id} className="p-5 hover:bg-gray-50 transition-colors">
+                <div className="flex items-start gap-4">
+                  {/* Avatar */}
+                  <div className="flex-shrink-0">
+                    <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-3xl shadow-md">
+                      {item.foto}
+                    </div>
+                  </div>
+
+                  {/* Info */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <h3 className="text-lg font-semibold text-gray-900">{item.nama}</h3>
+                        <p className="text-sm text-gray-600">NIM: {item.nim}</p>
+                      </div>
+                      <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold ${getStatusColor(item.status)}`}>
+                        {getStatusIcon(item.status)}
+                        {item.status}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-3">
+                      <div>
+                        <p className="text-xs text-gray-500 mb-1">Barang Dipinjam</p>
+                        <p className="text-sm font-medium text-gray-900">{item.barang}</p>
+                        <p className="text-xs text-gray-500">Jumlah: {item.jumlah}</p>
+                      </div>
+                      
+                      <div>
+                        <p className="text-xs text-gray-500 mb-1">Tanggal Pinjam</p>
+                        <p className="text-sm font-medium text-gray-900 flex items-center gap-1">
+                          <Calendar className="w-4 h-4 text-gray-400" />
+                          {item.tanggalPinjam}
+                        </p>
+                      </div>
+                      
+                      <div>
+                        <p className="text-xs text-gray-500 mb-1">Tanggal Kembali</p>
+                        <p className={`text-sm font-medium flex items-center gap-1 ${
+                          item.status === 'Terlambat' ? 'text-red-600' : 'text-gray-900'
+                        }`}>
+                          <Calendar className="w-4 h-4 text-gray-400" />
+                          {item.tanggalKembali}
+                        </p>
+                      </div>
+                      
+                      <div>
+                        <p className="text-xs text-gray-500 mb-1">Keperluan</p>
+                        <p className="text-sm font-medium text-gray-900">{item.keperluan}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-4 text-sm">
+                      <div className="flex items-center gap-1 text-gray-600">
+                        <Mail className="w-4 h-4" />
+                        <span>{item.email}</span>
+                      </div>
+                      <div className="flex items-center gap-1 text-gray-600">
+                        <Phone className="w-4 h-4" />
+                        <span>{item.telp}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex flex-col gap-2">
+                    <button 
+                      onClick={() => setShowDetail(item.id)}
+                      className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                      Detail
+                    </button>
+                    {item.status !== 'Dikembalikan' && (
+                      <button className="px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors">
+                        Kembalikan
+                      </button>
+                    )}
+                    {item.status === 'Terlambat' && (
+                      <button className="px-4 py-2 bg-orange-600 text-white text-sm font-medium rounded-lg hover:bg-orange-700 transition-colors">
+                        Ingatkan
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {filteredPeminjam.length === 0 && (
+          <div className="bg-white rounded-lg shadow-sm p-8 text-center">
+            <Users className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+            <p className="text-gray-500 text-lg">Tidak ada data peminjam yang ditemukan</p>
+          </div>
+        )}
+      </div>
+
+      {/* Detail Modal */}
+      {showDetail && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-900">Detail Peminjaman</h2>
+                <button 
+                  onClick={() => setShowDetail(null)}
+                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                >
+                  <XCircle className="w-6 h-6 text-gray-500" />
+                </button>
+              </div>
+            </div>
+            
+            <div className="p-6">
+              {peminjam.filter(p => p.id === showDetail).map(item => (
+                <div key={item.id}>
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-20 h-20 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-4xl shadow-lg">
+                      {item.foto}
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-gray-900">{item.nama}</h3>
+                      <p className="text-gray-600">NIM: {item.nim}</p>
+                      <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold mt-2 ${getStatusColor(item.status)}`}>
+                        {getStatusIcon(item.status)}
+                        {item.status}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <p className="text-xs text-gray-500 mb-1">Email</p>
+                        <p className="text-sm font-medium text-gray-900">{item.email}</p>
+                      </div>
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <p className="text-xs text-gray-500 mb-1">Telepon</p>
+                        <p className="text-sm font-medium text-gray-900">{item.telp}</p>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 p-4 rounded-lg">
+                      <p className="text-xs text-gray-500 mb-1">Barang Dipinjam</p>
+                      <p className="text-lg font-semibold text-gray-900">{item.barang}</p>
+                      <p className="text-sm text-gray-600">Jumlah: {item.jumlah} unit</p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <p className="text-xs text-gray-500 mb-1">Tanggal Pinjam</p>
+                        <p className="text-sm font-medium text-gray-900">{item.tanggalPinjam}</p>
+                      </div>
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <p className="text-xs text-gray-500 mb-1">Tanggal Kembali</p>
+                        <p className={`text-sm font-medium ${
+                          item.status === 'Terlambat' ? 'text-red-600' : 'text-gray-900'
+                        }`}>{item.tanggalKembali}</p>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 p-4 rounded-lg">
+                      <p className="text-xs text-gray-500 mb-1">Keperluan</p>
+                      <p className="text-sm font-medium text-gray-900">{item.keperluan}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 mt-6">
+                    {item.status !== 'Dikembalikan' && (
+                      <button className="flex-1 px-4 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors">
+                        Tandai Dikembalikan
+                      </button>
+                    )}
+                    {item.status === 'Terlambat' && (
+                      <button className="flex-1 px-4 py-3 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-700 transition-colors">
+                        Kirim Pengingat
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

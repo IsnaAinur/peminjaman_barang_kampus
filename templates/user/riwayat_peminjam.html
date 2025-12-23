@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Peminjaman Saya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F5F7FA;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #2563EB;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo-text h1 {
+            font-size: 16px;
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #6B7280;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-back {
+            padding: 8px 16px;
+            background: #F3F4F6;
+            border: none;
+            border-radius: 8px;
+            color: #374151;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            background: #E5E7EB;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #2563EB;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 30px;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-header h2 {
+            font-size: 24px;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #6B7280;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .filter-tab {
+            padding: 8px 16px;
+            border: 1px solid #E5E7EB;
+            border-radius: 20px;
+            background: white;
+            color: #6B7280;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: #2563EB;
+            color: white;
+            border-color: #2563EB;
+        }
+
+        /* History List */
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .history-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .history-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .history-main {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .history-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ECF0F1, #BDC3C7);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            flex-shrink: 0;
+        }
+
+        .history-info {
+            flex: 1;
+        }
+
+        .history-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1F2937;
+            margin-bottom: 6px;
+        }
+
+        .history-meta {
+            display: flex;
+            gap: 15px;
+            color: #6B7280;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .history-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .history-dates {
+            display: flex;
+            gap: 20px;
+            padding: 12px;
+            background: #F9FAFB;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .date-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .date-label {
+            color: #6B7280;
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+
+        .date-value {
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-dipinjam {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-dikembalikan {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-terlambat {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        /* Empty State */
+        .empty-state {
+            background: white;
+            border-radius: 12px;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .empty-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .history-main {
+                flex-direction: column;
+            }
+
+            .history-dates {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .history-meta {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-section">
+            <div class="logo-icon">📦</div>
+            <div class="logo-text">
+                <h1>Peminjaman Barang</h1>
+                <p>Portal Mahasiswa</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="btn-back" onclick="history.back()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Kembali
+            </button>
+            <div class="user-avatar">JD</div>
+        </div>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h2>Riwayat Peminjaman Saya</h2>
+            <p>Lihat riwayat peminjaman barang yang pernah Anda pinjam</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value">12</div>
+                <div class="stat-label">Total Peminjaman</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-value">2</div>
+                <div class="stat-label">Sedang Dipinjam</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value">10</div>
+                <div class="stat-label">Sudah Dikembalikan</div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-section">
+            <div class="filter-tabs">
+                <div class="filter-tab active" onclick="filterHistory('all')">Semua</div>
+                <div class="filter-tab" onclick="filterHistory('dipinjam')">Sedang Dipinjam</div>
+                <div class="filter-tab" onclick="filterHistory('dikembalikan')">Dikembalikan</div>
+                <div class="filter-tab" onclick="filterHistory('terlambat')">Terlambat</div>
+            </div>
+        </div>
+
+        <!-- History List -->
+        <div class="history-list">
+            <!-- Item 1 - Sedang Dipinjam -->
+            <div class="history-card">
+                <div class="history-header">
+                    <div class="history-main">
+                        <div class="history-icon">📽️</div>
+                        <div class="history-info">
+                            <div class="history-title">Proyektor Epson EB-X41</div>
+                            <div class="history-meta">
+                                <div class="history-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    </svg>
+                                    Elektronik
+                                </div>
+                                <div class="history-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    Lab Komputer 1
+                                </div>
+                            </div>
+                            <div class="history-dates">
+                                <div class="date-item">
+                                    <span class="date-label">Dipinjam</span>
+                                    <span class="date-value">18 Des 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <span class="date-label">Harus Kembali</span>
+                                    <span class="date-value">20 Des 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="status-badge status-dipinjam">Dipinjam</span>
+                </div>
+            </div>
+
+            <!-- Item 2 - Sedang Dipinjam -->
+            <div class="history-card">
+                <div class="history-header">
+                    <div class="history-main">
+                        <div class="history-icon">📷</div>
+                        <div class="history-info">
+                            <div class="history-title">Kamera DSLR Canon EOS</div>
+                            <div class="history-meta">
+                                <div class="history-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    </svg>
+                                    Elektronik
+                                </div>
+                                <div class="history-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    Studio Foto
+                                </div>
+                            </div>
+                            <div class="history-dates">
+                                <div class="date-item">
+                                    <span class="date-label">Dipinjam</span>
+                                    <span class="date-value">19 Des 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <span class="date-label">Harus Kembali</span>
+                                    <span class="date-value">22 Des 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="status-badge status-dipinjam">Dipinjam</span>
+                </div>
+            </div>
+
+            <!-- Item 3 - Dikembalikan -->
+            <div class="history-card">
+                <div class="history-header">
+                    <div class="history-main">
+                        <div class="history-icon">💻</div>
+                        <div class="history-info">
+                            <div class="history-title">Laptop Asus VivoBook</div>
+                            <div class="history-meta">
+                                <div class="history-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    </svg>
+                                    Elektronik
+                                </div>
+                                <div class="history-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    Lab Multimedia
+                                </div>
+                            </div>
+                            <div class="history-dates">
+                                <div class="date-item">
+                                    <span class="date-label">Dipinjam</span>
+                                    <span class="date-value">15 Des 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <span class="date-label">Dikembalikan</span>
+                                    <span class="date-value">17 Des 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="status-badge status-dikembalikan">Dikembalikan</span>
+                </div>
+            </div>
+
+            <!-- Item 4 - Dikembalikan -->
+            <div class="history-card">
+                <div class="history-header">
+                    <div class="history-main">
+                        <div class="history-icon">🎤</div>
+                        <div class="history-info">
+                            <div class="history-title">Microphone Wireless</div>
+                            <div class="history-meta">
+                                <div class="history-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    </svg>
+                                    Multimedia
+                                </div>
+                                <div class="history-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    Ruang Audio
+                                </div>
+                            </div>
+                            <div class="history-dates">
+                                <div class="date-item">
+                                    <span class="date-label">Dipinjam</span>
+                                    <span class="date-value">12 Des 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <span class="date-label">Dikembalikan</span>
+                                    <span class="date-value">14 Des 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="status-badge status-dikembalikan">Dikembalikan</span>
+                </div>
+            </div>
+
+            <!-- Item 5 - Terlambat (example) -->
+            <div class="history-card">
+                <div class="history-header">
+                    <div class="history-main">
+                        <div class="history-icon">🔬</div>
+                        <div class="history-info">
+                            <div class="history-title">Mikroskop Digital</div>
+                            <div class="history-meta">
+                                <div class="history-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    </svg>
+                                    Alat Lab
+                                </div>
+                                <div class="history-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    Lab Biologi
+                                </div>
+                            </div>
+                            <div class="history-dates">
+                                <div class="date-item">
+                                    <span class="date-label">Dipinjam</span>
+                                    <span class="date-value">8 Des 2025</span>
+                                </div>
+                                <div class="date-item">
+                                    <span class="date-label">Dikembalikan</span>
+                                    <span class="date-value">12 Des 2025 (Terlambat 2 hari)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="status-badge status-terlambat">Terlambat</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterHistory(type) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+
+            // Filter logic (dummy for now)
+            alert(`Filter: ${type}`);
+            // Logic untuk filter riwayat berdasarkan status
+        }
+    </script>
+</body>
+</html>

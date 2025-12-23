@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Peminjaman Barang</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F5F7FA;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #2563EB;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo-text h1 {
+            font-size: 16px;
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #6B7280;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #2563EB;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .hero-banner h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .hero-banner p {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #2563EB;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .feature-icon.blue {
+            background: #DBEAFE;
+        }
+
+        .feature-icon.green {
+            background: #D1FAE5;
+        }
+
+        .feature-icon.purple {
+            background: #E9D5FF;
+        }
+
+        .feature-icon.orange {
+            background: #FED7AA;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1F2937;
+        }
+
+        .feature-description {
+            color: #6B7280;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .feature-link {
+            color: #2563EB;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-link:hover {
+            gap: 8px;
+        }
+
+        .feature-link.green {
+            color: #059669;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: #1F2937;
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+        }
+
+        .stats-section h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .stat-item {
+            
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .stat-value.highlight {
+            color: #EF4444;
+        }
+
+        /* Features List */
+        .features-section {
+            margin-bottom: 30px;
+        }
+
+        .features-section h3 {
+            font-size: 22px;
+            color: #1F2937;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-item-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .feature-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .feature-item-icon.blue { background: #DBEAFE; }
+        .feature-item-icon.green { background: #D1FAE5; }
+        .feature-item-icon.purple { background: #E9D5FF; }
+        .feature-item-icon.orange { background: #FED7AA; }
+
+        .feature-item-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1F2937;
+        }
+
+        .feature-item-description {
+            color: #6B7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .hero-banner {
+                padding: 25px;
+            }
+
+            .hero-banner h2 {
+                font-size: 24px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-section">
+            <div class="logo-icon">📦</div>
+            <div class="logo-text">
+                <h1>Peminjaman Barang</h1>
+                <p>Admin Panel</p>
+            </div>
+        </div>
+        <div class="user-avatar">AD</div>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+            <h2>Selamat Datang di Sistem Peminjaman Barang! 👋</h2>
+            <p>Platform digital untuk memudahkan pengelolaan peminjaman barang kampus secara efisien dan terorganisir.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="window.location.href='kelola-barang.html'">Mulai Kelola Barang</button>
+                <button class="btn-secondary" onclick="alert('Tutorial akan segera hadir!')">Lihat Tutorial</button>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-icon blue">📦</div>
+                <h3 class="feature-title">Kelola Barang</h3>
+            </div>
+            <p class="feature-description">Tambah, edit, dan hapus data barang yang tersedia untuk dipinjam. Monitor stok barang secara real-time.</p>
+            <a href="#" class="feature-link">
+                Kelola Sekarang 
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-icon green">👥</div>
+                <h3 class="feature-title">Data Peminjam</h3>
+            </div>
+            <p class="feature-description">Lihat daftar mahasiswa yang meminjam barang, status peminjaman, dan tanggal pengembalian.</p>
+            <a href="#" class="feature-link green">
+                Lihat Peminjam 
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-icon purple">📄</div>
+                <h3 class="feature-title">Laporan</h3>
+            </div>
+            <p class="feature-description">Generate laporan peminjaman bulanan, tahunan, atau custom sesuai kebutuhan analisis Anda.</p>
+            <a href="#" class="feature-link" style="color: #7C3AED;">
+                Buat Laporan 
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <h3>Fitur Unggulan</h3>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-item-header">
+                        <div class="feature-item-icon blue">✓</div>
+                        <h4 class="feature-item-title">Real-time Tracking</h4>
+                    </div>
+                    <p class="feature-item-description">Monitor status peminjaman barang secara real-time dengan notifikasi otomatis.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-item-header">
+                        <div class="feature-item-icon green">📊</div>
+                        <h4 class="feature-item-title">Analytics Dashboard</h4>
+                    </div>
+                    <p class="feature-item-description">Analisis mendalam tentang pola peminjaman dan utilisasi barang.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-item-header">
+                        <div class="feature-item-icon purple">⏰</div>
+                        <h4 class="feature-item-title">Reminder Otomatis</h4>
+                    </div>
+                    <p class="feature-item-description">Sistem reminder otomatis untuk peminjam yang mendekati batas waktu.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-item-header">
+                        <div class="feature-item-icon orange">📋</div>
+                        <h4 class="feature-item-title">Laporan Lengkap</h4>
+                    </div>
+                    <p class="feature-item-description">Export laporan dalam berbagai format (PDF, Excel, CSV) dengan mudah.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <h3>Statistik Hari Ini</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Peminjaman Baru</div>
+                    <div class="stat-value">12</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Pengembalian</div>
+                    <div class="stat-value">8</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Barang Tersedia</div>
+                    <div class="stat-value">98</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Terlambat</div>
+                    <div class="stat-value highlight">3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

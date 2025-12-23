@@ -1,0 +1,483 @@
+import React, { useState } from 'react';
+import { Package, Clock, CheckCircle, XCircle, Search, Menu, Bell, User, LayoutDashboard, Database, Users, FileText, Home } from 'lucide-react';
+
+const AdminDashboard = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedStatus, setSelectedStatus] = useState('Semua Status');
+  const [activeMenu, setActiveMenu] = useState('Dashboard');
+
+  const items = [
+    { id: 1, nama: 'Laptop Asus ROG', kategori: 'Elektronik', jumlah: 1, status: 'Dipinjam', lokasi: 'Lab Komputer', aksi: 'Edit', image: '💻' },
+    { id: 2, nama: 'Proyektor Epson', kategori: 'Elektronik', jumlah: 1, status: 'Tersedia', lokasi: 'Ruang Meeting', aksi: 'Edit', image: '📽️' },
+    { id: 3, nama: 'Kamera Canon EOS', kategori: 'Elektronik', jumlah: 1, status: 'Dipinjam', lokasi: 'Studio Foto', aksi: 'Edit', image: '📷' },
+    { id: 4, nama: 'Kursi Lipat', kategori: 'Furniture', jumlah: 10, status: 'Tersedia', lokasi: 'Gudang A', aksi: 'Edit', image: '🪑' },
+    { id: 5, nama: 'Mikrofon Wireless', kategori: 'Audio', jumlah: 2, status: 'Rusak', lokasi: 'Ruang Sound', aksi: 'Edit', image: '🎤' },
+    { id: 6, nama: 'Papan Tulis', kategori: 'ATK', jumlah: 3, status: 'Tersedia', lokasi: 'Ruang Kelas', aksi: 'Edit', image: '📋' },
+  ];
+
+  const getStatusColor = (status) => {
+    switch(status) {
+      case 'Tersedia': return 'bg-green-100 text-green-800';
+      case 'Dipinjam': return 'bg-orange-100 text-orange-800';
+      case 'Rusak': return 'bg-red-100 text-red-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const filteredItems = items.filter(item => {
+    const matchesSearch = item.nama.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesStatus = selectedStatus === 'Semua Status' || item.status === selectedStatus;
+    return matchesSearch && matchesStatus;
+  });
+
+  return (
+    <div className="flex h-screen bg-gray-100">
+      {/* Sidebar */}
+      <div className="w-64 bg-slate-800 text-white flex flex-col">
+        {/* Logo Section */}
+        <div className="p-6 flex flex-col items-center border-b border-slate-700">
+          <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mb-4">
+            <Package className="w-12 h-12 text-orange-600" />
+          </div>
+          <h2 className="text-lg font-bold">Peminjaman Barang</h2>
+          <p className="text-sm text-slate-400">Sistem Kampus</p>
+        </div>
+
+        {/* Menu Items */}
+        <nav className="flex-1 p-4">
+          {[
+            { icon: LayoutDashboard, label: 'Dashboard' },
+            { icon: Database, label: 'Data Barang' },
+            { icon: Users, label: 'Peminjam' },
+            { icon: Home, label: 'Riwayat' },
+            { icon: FileText, label: 'Laporan' }
+          ].map((item) => (
+            <button
+              key={item.label}
+              onClick={() => setActiveMenu(item.label)}
+              className={`w-full flex items-center gap-3 px-4 py-3 mb-2 rounded-lg transition-colors ${
+                activeMenu === item.label ? 'bg-slate-700' : 'hover:bg-slate-700'
+              }`}
+            >
+              <item.icon className="w-5 h-5" />
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </nav>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Top Bar */}
+        <div className="bg-white shadow-sm px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <button className="p-2 hover:bg-gray-100 rounded-lg">
+              <Menu className="w-5 h-5" />
+            </button>
+            <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
+              Salin
+            </button>
+            <button className="p-2 hover:bg-gray-100 rounded-lg">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+            <button className="p-2 hover:bg-gray-100 rounded-lg">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </button>
+          </div>
+          
+          <div className="flex items-center gap-4">
+            <button className="p-2 hover:bg-gray-100 rounded-lg">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+            <select className="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+              <option>Salin</option>
+            </select>
+            <button className="px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800">
+              Terbitkan
+            </button>
+            <button className="p-2 hover:bg-gray-100 rounded-lg">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Content Area */}
+        <div className="flex-1 overflow-auto p-8">
+          {/* Header */}
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-gray-900">Dashboard Peminjaman</h1>
+            <p className="text-gray-600">Kelola peminjaman barang kampus dengan mudah</p>
+          </div>
+
+          {/* Stats Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-gray-600 text-sm">Total Barang</span>
+                <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                  <Database className="w-6 h-6 text-white" />
+                </div>
+              </div>
+              <div className="text-4xl font-bold text-gray-900">156</div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-gray-600 text-sm">Tersedia</span>
+                <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
+                  <CheckCircle className="w-6 h-6 text-white" />
+                </div>
+              </div>
+              <div className="text-4xl font-bold text-gray-900">98</div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-gray-600 text-sm">Dipinjam</span>
+                <div className="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center">
+                  <Clock className="w-6 h-6 text-white" />
+                </div>
+              </div>
+              <div className="text-4xl font-bold text-gray-900">52</div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-gray-600 text-sm">Rusak/Hilang</span>
+                <div className="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center">
+                  <XCircle className="w-6 h-6 text-white" />
+                </div>
+              </div>
+              <div className="text-4xl font-bold text-gray-900">6</div>
+            </div>
+          </div>
+
+          {/* Table Section */}
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-xl font-bold text-gray-900">Daftar Barang</h2>
+                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                  Tambah Barang
+                </button>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="flex-1 relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                  <input
+                    type="text"
+                    placeholder="Cari barang..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+                <select
+                  value={selectedStatus}
+                  onChange={(e) => setSelectedStatus(e.target.value)}
+                  className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option>Semua Status</option>
+                  <option>Tersedia</option>
+                  <option>Dipinjam</option>
+                  <option>Rusak</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Table */}
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Barang</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kategori</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jumlah</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Lokasi</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {filteredItems.map((item) => (
+                    <tr key={item.id} className="hover:bg-gray-50">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{item.id}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-xl">
+                            {item.image}
+                          </div>
+                          <span className="text-sm font-medium text-gray-900">{item.nama}</span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{item.kategori}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{item.jumlah}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(item.status)}`}>
+                          {item.status}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{item.lokasi}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm">
+                        <button className="text-blue-600 hover:text-blue-800 font-medium">Edit</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const UserDashboard = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedStatus, setSelectedStatus] = useState('Semua Status');
+
+  const items = [
+    { id: 1, nama: 'Laptop Asus ROG', kategori: 'Elektronik', jumlah: 1, status: 'Dipinjam', lokasi: 'Lab Komputer', tanggal: '15 Des 2025', image: '💻' },
+    { id: 2, nama: 'Proyektor Epson', kategori: 'Elektronik', jumlah: 1, status: 'Tersedia', lokasi: 'Ruang Meeting', tanggal: '-', image: '📽️' },
+    { id: 3, nama: 'Kamera Canon EOS', kategori: 'Elektronik', jumlah: 1, status: 'Dipinjam', lokasi: 'Studio Foto', tanggal: '18 Des 2025', image: '📷' },
+    { id: 4, nama: 'Kursi Lipat', kategori: 'Furniture', jumlah: 10, status: 'Tersedia', lokasi: 'Gudang A', tanggal: '-', image: '🪑' },
+    { id: 5, nama: 'Mikrofon Wireless', kategori: 'Audio', jumlah: 2, status: 'Rusak', lokasi: 'Ruang Sound', tanggal: '-', image: '🎤' },
+    { id: 6, nama: 'Papan Tulis', kategori: 'ATK', jumlah: 3, status: 'Tersedia', lokasi: 'Ruang Kelas', tanggal: '-', image: '📋' },
+  ];
+
+  const getStatusColor = (status) => {
+    switch(status) {
+      case 'Tersedia': return 'bg-green-100 text-green-800';
+      case 'Dipinjam': return 'bg-orange-100 text-orange-800';
+      case 'Rusak': return 'bg-red-100 text-red-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const getStatusIcon = (status) => {
+    switch(status) {
+      case 'Tersedia': return <CheckCircle className="w-4 h-4" />;
+      case 'Dipinjam': return <Clock className="w-4 h-4" />;
+      case 'Rusak': return <XCircle className="w-4 h-4" />;
+      default: return null;
+    }
+  };
+
+  const filteredItems = items.filter(item => {
+    const matchesSearch = item.nama.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         item.kategori.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesStatus = selectedStatus === 'Semua Status' || item.status === selectedStatus;
+    return matchesSearch && matchesStatus;
+  });
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Simple Header */}
+      <div className="bg-white shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+              <Package className="w-7 h-7 text-white" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">Peminjaman Barang</h1>
+              <p className="text-sm text-gray-500">Sistem Kampus</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+          <div className="bg-white rounded-lg shadow-sm p-4 border border-gray-200">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Total Barang</p>
+                <p className="text-3xl font-bold text-gray-900 mt-1">156</p>
+              </div>
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                <Package className="w-6 h-6 text-blue-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-sm p-4 border border-gray-200">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Tersedia</p>
+                <p className="text-3xl font-bold text-green-600 mt-1">98</p>
+              </div>
+              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                <CheckCircle className="w-6 h-6 text-green-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-sm p-4 border border-gray-200">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Dipinjam</p>
+                <p className="text-3xl font-bold text-orange-600 mt-1">52</p>
+              </div>
+              <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                <Clock className="w-6 h-6 text-orange-600" />
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-sm p-4 border border-gray-200">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-600">Rusak/Hilang</p>
+                <p className="text-3xl font-bold text-red-600 mt-1">6</p>
+              </div>
+              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                <XCircle className="w-6 h-6 text-red-600" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Search and Filter */}
+        <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex-1 relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <input
+                type="text"
+                placeholder="Cari barang..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <select
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value)}
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option>Semua Status</option>
+              <option>Tersedia</option>
+              <option>Dipinjam</option>
+              <option>Rusak</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Items List */}
+        <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+          <div className="divide-y divide-gray-200">
+            {filteredItems.map((item) => (
+              <div key={item.id} className="p-4 hover:bg-gray-50 transition-colors">
+                <div className="flex items-center gap-4">
+                  {/* Small Image/Icon */}
+                  <div className="flex-shrink-0">
+                    <div className="w-14 h-14 bg-gray-100 rounded-lg flex items-center justify-center text-2xl">
+                      {item.image}
+                    </div>
+                  </div>
+
+                  {/* Item Info with Columns */}
+                  <div className="flex-1 min-w-0">
+                    <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 sm:gap-4">
+                      <div className="sm:col-span-2">
+                        <p className="text-sm font-semibold text-gray-900 truncate">{item.nama}</p>
+                        <p className="text-xs text-gray-500">{item.kategori}</p>
+                      </div>
+                      
+                      <div>
+                        <p className="text-xs text-gray-500">Jumlah</p>
+                        <p className="text-sm font-medium text-gray-900">{item.jumlah}</p>
+                      </div>
+                      
+                      <div>
+                        <p className="text-xs text-gray-500">Status</p>
+                        <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(item.status)}`}>
+                          {getStatusIcon(item.status)}
+                          {item.status}
+                        </span>
+                      </div>
+                      
+                      <div>
+                        <p className="text-xs text-gray-500">Lokasi</p>
+                        <p className="text-sm font-medium text-gray-900">{item.lokasi}</p>
+                      </div>
+                    </div>
+                    {item.status === 'Dipinjam' && (
+                      <p className="text-xs text-orange-600 mt-2">Kembali: {item.tanggal}</p>
+                    )}
+                  </div>
+
+                  {/* Action Button */}
+                  {item.status === 'Tersedia' && (
+                    <button className="flex-shrink-0 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors">
+                      Pinjam
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {filteredItems.length === 0 && (
+          <div className="bg-white rounded-lg shadow-sm p-8 text-center">
+            <p className="text-gray-500">Tidak ada barang yang ditemukan</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// Toggle component to switch between views
+export default function App() {
+  const [view, setView] = useState('admin');
+
+  return (
+    <div>
+      {/* View Switcher */}
+      <div className="fixed top-4 right-4 z-50 bg-white rounded-lg shadow-lg p-2 flex gap-2">
+        <button
+          onClick={() => setView('admin')}
+          className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+            view === 'admin' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+          }`}
+        >
+          Admin View
+        </button>
+        <button
+          onClick={() => setView('user')}
+          className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+            view === 'user' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+          }`}
+        >
+          User View
+        </button>
+      </div>
+
+      {/* Render selected view */}
+      {view === 'admin' ? <AdminDashboard /> : <UserDashboard />}
+    </div>
+  );
+}

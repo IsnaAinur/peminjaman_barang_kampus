@@ -1,0 +1,276 @@
+import React, { useState } from 'react';
+import { Package, Search, User } from 'lucide-react';
+
+export default function PortalMahasiswa() {
+  const [activeMenu, setActiveMenu] = useState('Katalog');
+  const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const categories = ['Semua', 'Elektronik', 'Furniture', 'Alat Lab', 'Olahraga', 'Multimedia'];
+
+  const barangList = [
+    {
+      id: 1,
+      nama: 'Proyektor Epson EB-X41',
+      kategori: 'Elektronik',
+      status: 'Tersedia',
+      image: '📽️',
+      deskripsi: 'Proyektor untuk presentasi',
+      stok: 3
+    },
+    {
+      id: 2,
+      nama: 'Laptop Asus VivoBook',
+      kategori: 'Elektronik',
+      status: 'Dipinjam',
+      image: '💻',
+      deskripsi: 'Laptop untuk tugas kuliah',
+      stok: 0
+    },
+    {
+      id: 3,
+      nama: 'Kamera DSLR Canon EOS',
+      kategori: 'Elektronik',
+      status: 'Tersedia',
+      image: '📷',
+      deskripsi: 'Kamera untuk dokumentasi',
+      stok: 2
+    },
+    {
+      id: 4,
+      nama: 'Mikrofon Wireless',
+      kategori: 'Multimedia',
+      status: 'Tersedia',
+      image: '🎤',
+      deskripsi: 'Mikrofon untuk acara',
+      stok: 5
+    },
+    {
+      id: 5,
+      nama: 'Tripod Stand Professional',
+      kategori: 'Multimedia',
+      status: 'Tersedia',
+      image: '📹',
+      deskripsi: 'Tripod untuk kamera/video',
+      stok: 4
+    },
+    {
+      id: 6,
+      nama: 'Kursi Lipat',
+      kategori: 'Furniture',
+      status: 'Tersedia',
+      image: '🪑',
+      deskripsi: 'Kursi untuk acara',
+      stok: 20
+    },
+    {
+      id: 7,
+      nama: 'Meja Portable',
+      kategori: 'Furniture',
+      status: 'Tersedia',
+      image: '🪑',
+      deskripsi: 'Meja lipat portable',
+      stok: 10
+    },
+    {
+      id: 8,
+      nama: 'Sound System',
+      kategori: 'Multimedia',
+      status: 'Dipinjam',
+      image: '🔊',
+      deskripsi: 'Speaker dan amplifier',
+      stok: 0
+    },
+    {
+      id: 9,
+      nama: 'Papan Tulis',
+      kategori: 'Alat Lab',
+      status: 'Tersedia',
+      image: '📋',
+      deskripsi: 'Whiteboard portable',
+      stok: 6
+    },
+  ];
+
+  const filteredBarang = barangList.filter(item => {
+    const matchesCategory = selectedCategory === 'Semua' || item.kategori === selectedCategory;
+    const matchesSearch = item.nama.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         item.kategori.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Top Navigation */}
+      <nav className="bg-white shadow-sm border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo & Brand */}
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center shadow-md">
+                <Package className="w-7 h-7 text-white" />
+              </div>
+              <div>
+                <h1 className="text-lg font-bold text-gray-900">Peminjaman Barang</h1>
+                <p className="text-xs text-gray-500">Portal Mahasiswa</p>
+              </div>
+            </div>
+
+            {/* Menu Navigation */}
+            <div className="hidden md:flex items-center gap-8">
+              {['Katalog', 'Peminjaman Saya', 'Riwayat', 'Bantuan'].map((menu) => (
+                <button
+                  key={menu}
+                  onClick={() => setActiveMenu(menu)}
+                  className={`text-sm font-medium transition-colors ${
+                    activeMenu === menu
+                      ? 'text-blue-600 border-b-2 border-blue-600 pb-5'
+                      : 'text-gray-600 hover:text-gray-900 pb-5'
+                  }`}
+                >
+                  {menu}
+                </button>
+              ))}
+            </div>
+
+            {/* User Profile */}
+            <div className="flex items-center gap-3">
+              <div className="text-right hidden sm:block">
+                <p className="text-sm font-medium text-gray-900">John Doe</p>
+                <p className="text-xs text-gray-500">Mahasiswa</p>
+              </div>
+              <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                JD
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            Pinjam Barang Kampus dengan Mudah
+          </h1>
+          <p className="text-xl text-blue-100">
+            Temukan dan pinjam berbagai peralatan kampus untuk kebutuhan akademik Anda
+          </p>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Search Bar */}
+        <div className="mb-8">
+          <div className="relative max-w-2xl mx-auto">
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <input
+              type="text"
+              placeholder="Cari barang (proyektor, laptop, kamera...)"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-12 pr-32 py-4 text-lg border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
+            />
+            <button className="absolute right-2 top-1/2 transform -translate-y-1/2 px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
+              Cari
+            </button>
+          </div>
+        </div>
+
+        {/* Category Filter */}
+        <div className="flex flex-wrap gap-3 mb-8">
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`px-6 py-2 rounded-full font-medium transition-all ${
+                selectedCategory === category
+                  ? 'bg-blue-600 text-white shadow-md'
+                  : 'bg-white text-gray-700 border border-gray-300 hover:border-blue-600 hover:text-blue-600'
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        {/* Items Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          {filteredBarang.map((item) => (
+            <div
+              key={item.id}
+              className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
+            >
+              {/* Status Badge */}
+              <div className="relative">
+                <div className="absolute top-2 right-2 z-10">
+                  <span
+                    className={`px-2 py-1 rounded text-xs font-medium ${
+                      item.status === 'Tersedia'
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-yellow-100 text-yellow-700'
+                    }`}
+                  >
+                    {item.status}
+                  </span>
+                </div>
+
+                {/* Image */}
+                <div className="bg-gradient-to-br from-gray-50 to-gray-100 h-32 flex items-center justify-center">
+                  <div className="text-5xl">{item.image}</div>
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="p-3">
+                <div className="mb-2">
+                  <span className="text-xs font-medium text-gray-600">
+                    {item.kategori}
+                  </span>
+                </div>
+                <h3 className="text-sm font-semibold text-gray-900 mb-1 line-clamp-2">{item.nama}</h3>
+                
+                <div className="mt-3">
+                  <button
+                    disabled={item.status !== 'Tersedia'}
+                    className={`w-full px-3 py-1.5 rounded text-xs font-medium transition-colors ${
+                      item.status === 'Tersedia'
+                        ? 'bg-blue-600 text-white hover:bg-blue-700'
+                        : 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                    }`}
+                  >
+                    {item.status === 'Tersedia' ? 'Pinjam' : 'Tidak Tersedia'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* No Results */}
+        {filteredBarang.length === 0 && (
+          <div className="text-center py-16">
+            <div className="text-6xl mb-4">🔍</div>
+            <h3 className="text-xl font-semibold text-gray-900 mb-2">
+              Tidak ada barang ditemukan
+            </h3>
+            <p className="text-gray-600">
+              Coba ubah kata kunci atau kategori pencarian Anda
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Footer */}
+      <footer className="bg-white border-t border-gray-200 mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="text-center text-sm text-gray-600">
+            <p>© 2025 Sistem Peminjaman Barang Kampus</p>
+            <p className="mt-2">Hubungi admin jika ada kendala</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
